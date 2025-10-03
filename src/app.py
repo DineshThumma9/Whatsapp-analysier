@@ -6,7 +6,8 @@ from matplotlib import pyplot as plt
 
 import helper
 import preprocess
-from helper import most_common_words
+import seaborn as sns
+
 
 st.sidebar.title("Whatapp chat analyizer")
 uploaded_file = st.sidebar.file_uploader("Upload a file")
@@ -60,12 +61,13 @@ if uploaded_file is not None:
         ax.bar(busy_month.index, busy_month.values, color='orange')
         plt.xticks(rotation='vertical')
         st.pyplot(fig)
+
+
     st.title("Weekly Activity Map")
     user_heatmap = helper.activity_heatmap(selected_user, df)
     fig, ax = plt.subplots()
-    ax = plt.imshow(user_heatmap)
+    ax = sns.heatmap(user_heatmap)
     st.pyplot(fig)
-
 
 
     if  selected_user == 'Overall':
@@ -90,7 +92,7 @@ if uploaded_file is not None:
     ax.imshow(df_wc)
     st.pyplot(fig)
 
-    most_common_words = helper.most_common_words(selected_user,df)
+    most_common_words = helper.most_common_words(selected_user, df)
     st.dataframe(most_common_words)
 
     fig, ax = plt.subplots()
@@ -98,7 +100,7 @@ if uploaded_file is not None:
     st.pyplot(fig)
 
 
-    emoji_df  = helper.emoji_analysier(selected_user,df)
+    emoji_df  = helper.emoji_analysier(selected_user, df)
     st.dataframe(emoji_df)
 
     st.title("Most Common Emojis")

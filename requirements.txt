@@ -4,5 +4,5 @@ numpy
 matplotlib
 emoji
 wordcloud
-nltk
+seaborn
 .idea/
