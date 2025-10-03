@@ -5,3 +5,4 @@ matplotlib
 emoji
 wordcloud
 nltk
+.idea/
